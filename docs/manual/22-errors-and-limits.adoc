@@ -1,0 +1,31 @@
+== Errors and limits
+
+The page Notices of `sidera serve` says that a message could not be sent, and the log of the worker says why. sidera tries again for a day, whatever the error is.
+
+[cols="1,3"]
+|===
+| Kind | What happened, and what to do
+
+| `permission`
+| Teams answers 401 or 403. The address was not copied whole, the signature is no longer valid, or the workflow was made from a template that wants a sign-in.
+
+| `not_found`
+| Teams answers 404 or 410: the workflow was deleted. Make another one.
+
+| `unavailable`
+| Teams cannot be reached, is overloaded, or gets too many messages.
+
+| `invalid_argument`
+| The address does not start with `https://`, or is one of a connector of Office 365. Or Teams answers 400, for example because the workflow is turned off.
+|===
+
+=== Sent, but not in the channel
+
+Teams says that it took a message before it is in the channel. If a message is sent and nobody sees it, look at the history of the runs of the workflow in Power Automate: its owner may have lost the access to the channel, for example.
+
+=== Limits
+
+* A message appears under the name of the workflow, not of sidera.
+* A notice that is sent twice, as a worker stopped before it could note the first time, is there twice.
+* A message says what happened then. It is not changed when somebody answers or resumes the run.
+* No proxy, and no authority of certificates besides those of the system.

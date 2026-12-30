@@ -1,0 +1,7 @@
+== The code
+
+* `cmd/sidera-teams` is the binary: started by sidera, it serves the plugin protocol through sidera's SDK; started by a person, it answers `version`.
+* `internal/teams/plugin.go` makes the plugin: its name and its kind of channel.
+* `internal/teams/card.go` makes the card of a notice.
+* `internal/teams/send.go` holds the setting, checks the address, posts the card and reads the status of the answer.
+* `internal/command` holds the command line, and `pkg/metadata` the build's version, set at link time.

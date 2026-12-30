@@ -1,0 +1,24 @@
+== Threat model
+
+[cols="2,3"]
+|===
+| Threat | Answer
+
+| The address of the webhook leaks, and anybody writes to the channel
+| It is a secret setting, given as `env:` or `file:`, and masked by sidera. No error of the plugin has it, nor the answer of the server, which may repeat it. The tests check that.
+
+| The name of a voyage or a person makes a link, an image or a mention in the card
+| No text of the card is read as Markdown. A mention needs a list of people in the message, which the plugin does not send. The button has only the address that sidera made.
+
+| A redirect takes the message elsewhere
+| None is followed, and only `https://` is accepted.
+
+| A message says more than its readers may know
+| The plugin gets names, times and a link, and nothing else (sidera's manual, Sending notices).
+
+| A server that never answers holds the worker
+| Sending ends after ten seconds, apart from the runs.
+
+| Another program takes the place of the plugin
+| The configuration of the worker pins its SHA-256.
+|===

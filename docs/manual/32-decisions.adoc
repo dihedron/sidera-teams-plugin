@@ -1,0 +1,7 @@
+== Decisions
+
+* **A webhook of Workflows, and not a bot.** A bot needs an application in Microsoft Entra, the consent of an administrator and a public address. A webhook needs one person in the channel.
+* **An Adaptive Card, and not a MessageCard.** Workflows takes both. The texts of a MessageCard are Markdown.
+* **`RichTextBlock` for every text.** Teams shows its text as it is. In a `TextBlock`, a voyage named `[click](https://...)` would be a link.
+* **The text that sidera wrote**, and no layout of our own for each event: a new event or fact of sidera is in the card without a new plugin.
+* **No list of hosts for the address.** Microsoft uses several, some for one country, and changes them. Only the configuration of the worker sets it.

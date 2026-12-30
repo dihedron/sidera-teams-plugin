@@ -1,0 +1,5 @@
+== Tests
+
+`internal/teams/teams_test.go` sends every kind of notice through sidera's conformance harness, `sdktest.Channel`, to a server in the test, also with names made to break the format. It checks the card, what each status of an answer becomes, a server that hangs or is not there, and that no error has the address. The fuzz target `FuzzCard` checks that a card stays below the size that Teams takes.
+
+`make test` runs them with coverage, `make fuzz` the fuzz target. A test with Teams itself needs an account there, and is done by hand.
